@@ -1,0 +1,434 @@
+<div class="min-h-screen bg-gray-50 flex flex-col font-sans">
+
+    <!-- Navigation Bar -->
+    <nav class="w-full h-[10vh] px-4 py-2 sticky top-0 z-50">
+        <div
+            class="w-full h-full rounded-2xl shadow-lg bg-gray-900 text-white flex items-center justify-between px-6 transition-all duration-300 relative overflow-hidden">
+            <!-- Optional overlay pattern -->
+            <div
+                class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none">
+            </div>
+
+            <div class="z-10 w-[25%] flex items-center justify-start cursor-pointer" (click)="setSection('home')">
+                <h1 class="text-xl lg:text-2xl font-bold tracking-wider">Rydr<span
+                        class="text-red-500 text-3xl">X</span></h1>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex z-10 w-[50%] justify-center">
+                <ul class="flex items-center gap-6 lg:gap-10 text-sm lg:text-base font-medium">
+                    <li><button class="px-4 py-1.5 rounded-full transition-all duration-300"
+                            [ngClass]="activeSection === 'home' ? 'bg-red-500 text-white shadow-[0_0_15px_rgba(239,68,68,0.5)]' : 'hover:text-red-400'"
+                            (click)="setSection('home')">Home</button></li>
+                    <li><button class="px-4 py-1.5 rounded-full transition-all duration-300"
+                            [ngClass]="activeSection === 'cars' ? 'bg-red-500 text-white shadow-[0_0_15px_rgba(239,68,68,0.5)]' : 'hover:text-red-400'"
+                            (click)="setSection('cars')">Cars</button></li>
+                    <li><button class="px-4 py-1.5 rounded-full transition-all duration-300"
+                            [ngClass]="activeSection === 'contact' ? 'bg-red-500 text-white shadow-[0_0_15px_rgba(239,68,68,0.5)]' : 'hover:text-red-400'"
+                            (click)="setSection('contact')">Contact</button></li>
+                </ul>
+            </div>
+
+            <div class="z-10 w-[25%] flex items-center justify-end gap-4">
+                <div *ngIf="isUserLoggedIn" class="hidden md:block text-sm text-gray-300">Hi, {{authName}}</div>
+                <button (click)="setSection('account')"
+                    class="rounded-full w-10 h-10 flex items-center justify-center text-white transition-all duration-300 hover:scale-110 shadow-lg"
+                    [ngClass]="activeSection === 'account' ? 'bg-white text-gray-900' : 'bg-red-500'">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+                <!-- Mobile Toggle -->
+                <button class="md:hidden text-2xl text-white" (click)="toggleMobileMenu()">
+                    <i class="fa-solid" [ngClass]="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Dropdown -->
+    <div *ngIf="mobileMenuOpen"
+        class="md:hidden absolute top-[10vh] left-4 right-4 z-40 bg-gray-900 rounded-2xl shadow-2xl overflow-hidden mt-2 border border-gray-800">
+        <ul class="flex flex-col text-center text-white py-4 gap-4">
+            <li><button class="w-full py-2 hover:bg-gray-800" [class.text-red-500]="activeSection==='home'"
+                    (click)="setSection('home')">Home</button></li>
+            <li><button class="w-full py-2 hover:bg-gray-800" [class.text-red-500]="activeSection==='cars'"
+                    (click)="setSection('cars')">Cars</button></li>
+            <li><button class="w-full py-2 hover:bg-gray-800" [class.text-red-500]="activeSection==='contact'"
+                    (click)="setSection('contact')">Contact</button></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-grow px-4 pb-4">
+
+        <!-- Home Section -->
+        <div *ngIf="activeSection === 'home'"
+            class="w-full h-[88vh] relative rounded-3xl overflow-hidden shadow-2xl group">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=2000"
+                class="w-full h-full object-cover z-0 absolute transition-transform duration-1000 group-hover:scale-105"
+                alt="Luxury Car Background">
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/80 to-transparent z-0"></div>
+
+            <div class="w-full h-full z-10 absolute flex flex-col md:flex-row">
+                <!-- Text Content -->
+                <div class="h-full w-full md:w-[50%] flex flex-col justify-center px-8 md:px-16 lg:px-24">
+                    <h3
+                        class="text-red-500 font-bold uppercase tracking-widest mb-2 text-sm md:text-base animate-fade-in-up">
+                        Premium Experience</h3>
+                    <h2 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 animate-fade-in-up"
+                        style="animation-delay: 0.1s;">Find, Book &<br /><span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-red-600">Rent A
+                            Car</span><br />In Easy Steps.</h2>
+                    <p class="text-gray-300 text-sm md:text-base mb-8 max-w-md animate-fade-in-up"
+                        style="animation-delay: 0.2s;">Experience the thrill of driving top-tier luxury and performance
+                        vehicles. Your dream ride is just a click away.</p>
+                    <div class="flex items-center gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                        <button (click)="openBookingModal()"
+                            class="bg-red-600 hover:bg-red-500 text-white px-8 py-3 rounded-full text-lg font-semibold shadow-[0_0_20px_rgba(239,68,68,0.4)] transition-all duration-300 hover:scale-105 flex items-center gap-2">
+                            Book Now <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button (click)="setSection('cars')"
+                            class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white px-8 py-3 rounded-full text-lg font-semibold transition-all duration-300">
+                            View Cars
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Bottom Bar -->
+                <div class="absolute bottom-8 left-1/2 -translate-x-1/2 w-[90%] md:w-[70%] bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl py-6 px-4 flex items-center justify-around shadow-2xl animate-fade-in-up"
+                    style="animation-delay: 0.5s;">
+                    <div class="text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-1">17K<span
+                                class="text-red-500">+</span></h2>
+                        <p class="text-xs md:text-sm text-gray-400 uppercase tracking-wider font-semibold">Happy Clients
+                        </p>
+                    </div>
+                    <div class="w-px h-12 bg-white/20"></div>
+                    <div class="text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-1">5<span class="text-red-500">+</span>
+                        </h2>
+                        <p class="text-xs md:text-sm text-gray-400 uppercase tracking-wider font-semibold">Years Service
+                        </p>
+                    </div>
+                    <div class="w-px h-12 bg-white/20"></div>
+                    <div class="text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-1">{{cars.length}}<span
+                                class="text-red-500">+</span></h2>
+                        <p class="text-xs md:text-sm text-gray-400 uppercase tracking-wider font-semibold">Cars
+                            Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cars Section -->
+        <div *ngIf="activeSection === 'cars'"
+            class="w-full min-h-[88vh] rounded-3xl overflow-hidden bg-gray-900 relative">
+            <div
+                class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none">
+            </div>
+            <div class="relative z-10 w-full py-12 px-4 md:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-red-500 font-bold uppercase tracking-widest mb-2 text-sm md:text-base">Choose Your
+                        Ride</h3>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-white">Our Premium Collection</h1>
+                    <div class="w-24 h-1 bg-red-500 mx-auto mt-6 rounded-full"></div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-items-center">
+                    <div *ngFor="let car of cars"
+                        class="w-full max-w-[340px] bg-white rounded-3xl overflow-hidden shadow-2xl group transform transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(239,68,68,0.15)] flex flex-col">
+                        <div class="w-full h-[200px] overflow-hidden relative">
+                            <img [src]="car.image.startsWith('http') ? car.image : ('/images/' + car.image)"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                [alt]="car.name">
+                            <div
+                                class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                                Premium</div>
+                        </div>
+
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">{{car.name}}</h2>
+
+                            <div class="grid grid-cols-2 gap-3 mb-6">
+                                <div class="flex items-center gap-2 bg-gray-50 p-2 rounded-xl border border-gray-100">
+                                    <i class="fa-solid fa-users text-gray-400"></i>
+                                    <span class="text-sm font-medium text-gray-700">{{car.seat}} Seat</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-gray-50 p-2 rounded-xl border border-gray-100">
+                                    <i class="fa-solid fa-gear text-gray-400"></i>
+                                    <span class="text-sm font-medium text-gray-700">{{car.engine}}</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-gray-50 p-2 rounded-xl border border-gray-100">
+                                    <i class="fa-solid fa-gas-pump text-gray-400"></i>
+                                    <span class="text-sm font-medium text-gray-700">{{car.fuel}}</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-gray-50 p-2 rounded-xl border border-gray-100">
+                                    <i class="fa-solid fa-gauge text-gray-400"></i>
+                                    <span class="text-sm font-medium text-gray-700">{{car.speed}} KM/H</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center">
+                                <div class="text-gray-900">
+                                    <span class="text-2xl font-extrabold">₹{{car.price}}</span>
+                                    <span class="text-sm text-gray-500 font-medium">/Day</span>
+                                </div>
+                                <button (click)="openBookingModal(car)"
+                                    class="bg-gray-900 hover:bg-red-600 text-white px-6 py-2 rounded-xl font-semibold transition-colors duration-300 shadow-md">Rent
+                                    Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="cars.length === 0" class="text-center text-white py-20">
+                    <i class="fa-solid fa-car-side text-6xl text-gray-700 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-gray-400">No cars available currently.</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div *ngIf="activeSection === 'contact'"
+            class="w-full min-h-[88vh] rounded-3xl overflow-hidden bg-gray-900 relative flex items-center justify-center py-12 px-4">
+            <div
+                class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1511527661048-7fe73d85e9a4?auto=format&fit=crop&q=80')] bg-cover bg-center mix-blend-overlay">
+            </div>
+            <div class="absolute inset-0 bg-gray-900/80"></div>
+
+            <div
+                class="relative z-10 w-full max-w-4xl bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-12 shadow-2xl">
+                <!-- Info -->
+                <div class="w-full md:w-1/2 text-white">
+                    <h3 class="text-red-400 font-bold uppercase tracking-widest mb-2 text-sm">Get In Touch</h3>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Contact Us</h2>
+                    <p class="text-gray-300 mb-8 leading-relaxed">Have questions about our premium car rentals? Our
+                        dedicated support team is available 24/7 to assist you in finding the perfect ride.</p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Our Location</h4>
+                                <p class="text-gray-400 text-sm">Udaipur, Rajasthan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Phone Number</h4>
+                                <p class="text-gray-400 text-sm">+123456789</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-red-500/20 text-red-400 rounded-full flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email Address</h4>
+                                <p class="text-gray-400 text-sm">rydrx&#64;gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="w-full md:w-1/2">
+                    <form (ngSubmit)="submitContact()" class="bg-white rounded-2xl p-6 md:p-8 shadow-xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Send Message</h3>
+
+                        <div class="space-y-4">
+                            <div>
+                                <input type="text" [(ngModel)]="contactName" name="name" placeholder="Full Name"
+                                    class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all"
+                                    required>
+                            </div>
+                            <div>
+                                <input type="email" [(ngModel)]="contactEmail" name="email" placeholder="Email Address"
+                                    class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all"
+                                    required>
+                            </div>
+                            <div>
+                                <textarea [(ngModel)]="contactMsg" name="msg" rows="4" placeholder="Your Message"
+                                    class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all resize-none"
+                                    required></textarea>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-xl transition-all duration-300 shadow-lg">
+                                Send Request
+                            </button>
+                        </div>
+
+                        <div *ngIf="contactAlert"
+                            class="mt-4 p-3 bg-green-50 text-green-700 rounded-xl flex items-center gap-2 text-sm font-medium animate-fade-in-up">
+                            <i class="fa-solid fa-circle-check"></i> Message sent successfully! We'll reply soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account / Auth Section -->
+        <div *ngIf="activeSection === 'account'"
+            class="w-full min-h-[88vh] rounded-3xl overflow-hidden bg-gray-100 flex items-center justify-center p-4">
+
+            <!-- Logged In Profile -->
+            <div *ngIf="isUserLoggedIn"
+                class="w-full max-w-2xl bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200">
+                <div class="h-32 bg-gradient-to-r from-gray-900 to-gray-800 relative">
+                    <div class="absolute -bottom-12 left-8 w-24 h-24 bg-white rounded-full p-1 shadow-lg">
+                        <div
+                            class="w-full h-full rounded-full bg-gray-200 flex items-center justify-center text-4xl text-gray-400">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="pt-16 pb-8 px-8">
+                    <h2 class="text-3xl font-bold text-gray-900">{{authName}}</h2>
+                    <p class="text-gray-500 mb-8">Premium Member</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-car"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900">0</h4>
+                                <p class="text-sm text-gray-500 font-medium">Active Bookings</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 flex items-center gap-4">
+                            <div
+                                class="w-12 h-12 bg-blue-100 text-blue-500 rounded-full flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-900">0</h4>
+                                <p class="text-sm text-gray-500 font-medium">Past Rentals</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button (click)="logout()"
+                        class="text-red-500 font-semibold hover:text-red-600 flex items-center gap-2 transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login / Register Form -->
+            <div *ngIf="!isUserLoggedIn"
+                class="w-full max-w-md bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-200 flex flex-col">
+                <div class="flex">
+                    <button class="flex-1 py-4 font-bold text-center border-b-2 transition-colors"
+                        [ngClass]="authMode === 'login' ? 'border-red-500 text-red-500' : 'border-gray-100 text-gray-400 hover:text-gray-600'"
+                        (click)="toggleAuthMode('login')">Login</button>
+                    <button class="flex-1 py-4 font-bold text-center border-b-2 transition-colors"
+                        [ngClass]="authMode === 'register' ? 'border-red-500 text-red-500' : 'border-gray-100 text-gray-400 hover:text-gray-600'"
+                        (click)="toggleAuthMode('register')">Register</button>
+                </div>
+
+                <div class="p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">{{authMode === 'login' ? 'Welcome Back' :
+                            'Create Account'}}</h2>
+                        <p class="text-sm text-gray-500">{{authMode === 'login' ? 'Enter your details to access your
+                            account' : 'Join us to rent premium cars easily'}}</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div *ngIf="authMode === 'register'">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" [(ngModel)]="authName" placeholder="John Doe"
+                                class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" [(ngModel)]="authUser" placeholder="demo@user.com"
+                                class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" [(ngModel)]="authPass" placeholder="••••••••"
+                                class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-500 transition-all"
+                                (keyup.enter)="handleAuth()">
+                        </div>
+
+                        <div *ngIf="authError"
+                            class="p-3 bg-red-50 text-red-600 rounded-xl text-sm font-medium flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation"></i> {{authError}}
+                        </div>
+
+                        <button (click)="handleAuth()"
+                            class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold py-3 rounded-xl transition-all duration-300 shadow-lg mt-4">
+                            {{authMode === 'login' ? 'Sign In' : 'Create Account'}}
+                        </button>
+
+                        <p *ngIf="authMode === 'login'" class="text-center text-xs text-gray-400 mt-4">Demo Account:
+                            demo&#64;user.com / demo123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Booking Modal Overlay -->
+<div *ngIf="bookingModalOpen"
+    class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm animate-fade-in">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-scale-up">
+        <div class="relative h-48">
+            <img *ngIf="selectedCarForBooking"
+                [src]="selectedCarForBooking.image.startsWith('http') ? selectedCarForBooking.image : ('/images/' + selectedCarForBooking.image)"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+            <button (click)="closeBookingModal()"
+                class="absolute top-4 right-4 w-8 h-8 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="absolute bottom-4 left-6 text-white">
+                <h3 class="text-2xl font-bold">{{selectedCarForBooking?.name}}</h3>
+                <p class="text-red-400 font-semibold">₹{{selectedCarForBooking?.price}} / Day</p>
+            </div>
+        </div>
+
+        <div class="p-6 md:p-8">
+            <h4 class="text-lg font-bold text-gray-900 mb-4">Booking Details</h4>
+
+            <div class="space-y-4 mb-8">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                    <span class="text-gray-500 font-medium">Pickup Date</span>
+                    <input type="date"
+                        class="bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-red-500 text-gray-700">
+                </div>
+                <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                    <span class="text-gray-500 font-medium">Return Date</span>
+                    <input type="date"
+                        class="bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-red-500 text-gray-700">
+                </div>
+                <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                    <span class="text-gray-500 font-medium">Driver</span>
+                    <span class="font-bold text-gray-900">{{authName}}</span>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button (click)="closeBookingModal()"
+                    class="flex-1 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl font-bold transition-colors">Cancel</button>
+                <button (click)="confirmBooking()"
+                    class="flex-1 py-3 bg-red-600 hover:bg-red-500 text-white rounded-xl font-bold shadow-lg shadow-red-500/30 transition-all hover:scale-105">Confirm
+                    Booking</button>
+            </div>
+        </div>
+    </div>
+</div>
